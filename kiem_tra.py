@@ -1,21 +1,13 @@
-"""Tự kiểm tra bài làm. Chạy trong thư mục của bài: python kiem_tra.py
-
-Mỗi mục in ĐẠT, CHƯA ĐẠT (kèm lý do), CHƯA LÀM hoặc LỖI. Không sửa tệp này.
-"""
 from than_thiet import loyal_customers
-
 
 def check_ai_example():
     assert loyal_customers(["KH01", "KH02", "KH01", "KH03", "KH01"], 2) == ["KH01"]
 
-
 def check_ai_none():
     assert loyal_customers(["KH01", "KH02"], 2) == []
 
-
 def check_ai_empty():
     assert loyal_customers([], 2) == []
-
 
 CHECKS = [
     ("ví dụ 5 đơn, ngưỡng 2 (kiểm tra do AI viết)", check_ai_example),
