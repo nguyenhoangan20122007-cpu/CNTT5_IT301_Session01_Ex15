@@ -1,18 +1,12 @@
-"""Báo cáo khách hàng thân thiết của gian hàng Shopee."""
-
 from itertools import groupby
 
 
 def _ordered_codes(buyers):
-    """Chuẩn hóa và sắp xếp mã trên một danh sách mới."""
     return sorted("".join(buyer.split()).upper() for buyer in buyers)
 
-
 def loyal_customers(buyers, min_orders):
-    """Trả về list mã khách có từ min_orders đơn trở lên, xếp tăng dần theo mã."""
     ordered_codes = _ordered_codes(buyers)
     result = []
-    # Gọi count() một lần cho mỗi mã khác nhau. Mỗi lần vẫn quét cả danh sách.
     for code, _ in groupby(ordered_codes):
         if ordered_codes.count(code) >= min_orders:
             result.append(code)
@@ -20,10 +14,8 @@ def loyal_customers(buyers, min_orders):
 
 
 def loyal_customers_fast(buyers, min_orders):
-    """Đếm từng nhóm mã liên tiếp sau khi sắp xếp, trong O(n log n) thời gian."""
     ordered_codes = _ordered_codes(buyers)
     result = []
-    # Các nhóm không chồng lấp nên bước đếm chỉ duyệt mỗi mã một lần.
     for code, orders in groupby(ordered_codes):
         if sum(1 for _ in orders) >= min_orders:
             result.append(code)
